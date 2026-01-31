@@ -8,7 +8,7 @@ object Constants {
     // ==================== MODEL CONFIG ====================
     const val MODEL_FILE_NAME = "mobile_face_net.tflite"
     const val MODEL_INPUT_SIZE = 112  // 112x112 pixels
-    const val EMBEDDING_SIZE = 192    // Output embedding size
+    const val EMBEDDING_SIZE = 128    // Output embedding size
     
     // ==================== RECOGNITION THRESHOLDS ====================
     const val SIMILARITY_THRESHOLD = 0.55f      // Minimum similarity untuk match
