@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- Splash Screen -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.smartabsensi.ui.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Home Screen -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.smartabsensi.ui.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_enrollment"
+            app:destination="@id/enrollmentFragment" />
+        <action
+            android:id="@+id/action_home_to_attendance"
+            app:destination="@id/attendanceFragment" />
+    </fragment>
+
+    <!-- Enrollment Screen -->
+    <fragment
+        android:id="@+id/enrollmentFragment"
+        android:name="com.example.smartabsensi.ui.EnrollmentFragment"
+        android:label="Enrollment"
+        tools:layout="@layout/fragment_enrollment">
+        <action
+            android:id="@+id/action_enrollment_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Attendance Screen -->
+    <fragment
+        android:id="@+id/attendanceFragment"
+        android:name="com.example.smartabsensi.ui.AttendanceFragment"
+        android:label="Attendance"
+        tools:layout="@layout/fragment_attendance">
+        <action
+            android:id="@+id/action_attendance_to_result"
+            app:destination="@id/resultFragment" />
+        <action
+            android:id="@+id/action_attendance_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Result Screen -->
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.example.smartabsensi.ui.ResultFragment"
+        android:label="Result"
+        tools:layout="@layout/fragment_result">
+        <argument
+            android:name="userName"
+            app:argType="string"
+            android:defaultValue="Unknown" />
+        <argument
+            android:name="status"
+            app:argType="string"
+            android:defaultValue="HADIR" />
+        <action
+            android:id="@+id/action_result_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_result_to_attendance"
+            app:destination="@id/attendanceFragment"
+            app:popUpTo="@id/homeFragment" />
+    </fragment>
+
+</navigation>

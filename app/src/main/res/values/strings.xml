@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">FaceAttend</string>
+    
+    <!-- Splash Screen -->
+    <string name="splash_tagline">Sistem Absensi Pengenalan Wajah</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">FaceAttend</string>
+    <string name="btn_enroll_face">Enroll Face</string>
+    <string name="btn_start_attendance">Start Attendance</string>
+    <string name="home_subtitle">Pilih menu untuk memulai</string>
+    
+    <!-- Enrollment Screen -->
+    <string name="enrollment_title">Pendaftaran Wajah</string>
+    <string name="hint_user_name">Nama Pengguna</string>
+    <string name="btn_start_enrollment">Start Enrollment</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="enrollment_instruction">Posisikan wajah Anda di dalam frame</string>
+    <string name="enrollment_success">Pendaftaran berhasil!</string>
+    <string name="enrollment_failed">Pendaftaran gagal. Silakan coba lagi.</string>
+    <string name="enrollment_processing">Memproses wajah...</string>
+    
+    <!-- Attendance Screen -->
+    <string name="attendance_title">Absensi</string>
+    <string name="attendance_instruction">Arahkan wajah ke kamera</string>
+    <string name="btn_stop">Stop</string>
+    <string name="attendance_processing">Mengenali wajah...</string>
+    
+    <!-- Result Screen -->
+    <string name="result_title">Hasil Absensi</string>
+    <string name="status_present">HADIR</string>
+    <string name="status_failed">GAGAL</string>
+    <string name="status_unknown">TIDAK DIKENAL</string>
+    <string name="btn_back_home">Kembali ke Home</string>
+    <string name="btn_try_again">Coba Lagi</string>
+    <string name="label_name">Nama:</string>
+    <string name="label_status">Status:</string>
+    <string name="label_time">Waktu:</string>
+    
+    <!-- General -->
+    <string name="camera_placeholder">Preview Kamera</string>
+    <string name="error_name_empty">Nama tidak boleh kosong</string>
+</resources>
