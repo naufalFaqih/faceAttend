@@ -95,9 +95,10 @@ class EnrollmentFragment : Fragment() {
         val database = (requireActivity().application as FaceAttendApplication).database
         repository = FaceRepository(database.faceEmbeddingDao())
 
-        // Check if model loaded
+        // Check if model loaded with detailed error
         if (!faceRecognizer.isModelLoaded()) {
-            showMessage("Model tidak tersedia. Pastikan file model ada di assets.")
+            val error = faceRecognizer.getLoadError() ?: "File model tidak ditemukan"
+            showMessage("Model error: $error")
         }
     }
 
@@ -255,7 +256,9 @@ class EnrollmentFragment : Fragment() {
                     withContext(Dispatchers.Main) {
                         showLoading(false)
                         isCapturing = false
-                        showMessage("Gagal mengekstrak fitur wajah")
+                        val errorMsg = faceRecognizer.getLoadError() 
+                            ?: "Gagal mengekstrak fitur wajah. Cek Logcat dengan tag 'FaceRecognizer'"
+                        showMessage(errorMsg)
                     }
                     return@launch
                 }

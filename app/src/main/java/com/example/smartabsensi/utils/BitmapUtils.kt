@@ -147,6 +147,9 @@ object BitmapUtils {
             byteBuffer.putFloat((b - Constants.NORMALIZE_MEAN) / Constants.NORMALIZE_STD)
         }
         
+        // Reset buffer position to start for TFLite to read
+        byteBuffer.rewind()
+        
         return byteBuffer
     }
     
