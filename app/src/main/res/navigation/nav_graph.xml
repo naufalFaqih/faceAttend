@@ -30,6 +30,15 @@
         <action
             android:id="@+id/action_home_to_attendance"
             app:destination="@id/attendanceFragment" />
+        <action
+            android:id="@+id/action_home_to_userList"
+            app:destination="@id/userListFragment" />
+        <action
+            android:id="@+id/action_home_to_eventList"
+            app:destination="@id/eventListFragment" />
+        <action
+            android:id="@+id/action_home_to_attendanceHistory"
+            app:destination="@id/attendanceHistoryFragment" />
     </fragment>
 
     <!-- Enrollment Screen -->
@@ -51,6 +60,14 @@
         android:name="com.example.smartabsensi.ui.AttendanceFragment"
         android:label="Attendance"
         tools:layout="@layout/fragment_attendance">
+        <argument
+            android:name="eventId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <argument
+            android:name="eventTitle"
+            app:argType="string"
+            android:defaultValue="" />
         <action
             android:id="@+id/action_attendance_to_result"
             app:destination="@id/resultFragment" />
@@ -85,5 +102,34 @@
             app:destination="@id/attendanceFragment"
             app:popUpTo="@id/homeFragment" />
     </fragment>
+    
+    <!-- User List Screen -->
+    <fragment
+        android:id="@+id/userListFragment"
+        android:name="com.example.smartabsensi.ui.users.UserListFragment"
+        android:label="Kelola Pengguna"
+        tools:layout="@layout/fragment_user_list">
+        <action
+            android:id="@+id/action_userListFragment_to_enrollmentFragment"
+            app:destination="@id/enrollmentFragment" />
+    </fragment>
+    
+    <!-- Event List Screen -->
+    <fragment
+        android:id="@+id/eventListFragment"
+        android:name="com.example.smartabsensi.ui.events.EventListFragment"
+        android:label="Kelola Event"
+        tools:layout="@layout/fragment_event_list">
+        <action
+            android:id="@+id/action_eventListFragment_to_attendanceFragment"
+            app:destination="@id/attendanceFragment" />
+    </fragment>
+    
+    <!-- Attendance History Screen -->
+    <fragment
+        android:id="@+id/attendanceHistoryFragment"
+        android:name="com.example.smartabsensi.ui.history.AttendanceHistoryFragment"
+        android:label="Riwayat Absensi"
+        tools:layout="@layout/fragment_attendance_history" />
 
 </navigation>

@@ -6,12 +6,13 @@ package com.example.smartabsensi.data.model
 data class RecognitionResult(
     val isRecognized: Boolean,
     val userName: String?,
+    val userId: Int?,
     val similarity: Float,
     val status: AttendanceStatus,
     val confidence: String
 ) {
     companion object {
-        fun recognized(userName: String, similarity: Float): RecognitionResult {
+        fun recognized(userName: String, userId: Int, similarity: Float): RecognitionResult {
             val confidence = when {
                 similarity >= 0.7f -> "Tinggi"
                 similarity >= 0.55f -> "Sedang"
@@ -20,6 +21,7 @@ data class RecognitionResult(
             return RecognitionResult(
                 isRecognized = true,
                 userName = userName,
+                userId = userId,
                 similarity = similarity,
                 status = AttendanceStatus.HADIR,
                 confidence = confidence
@@ -30,6 +32,7 @@ data class RecognitionResult(
             return RecognitionResult(
                 isRecognized = false,
                 userName = null,
+                userId = null,
                 similarity = similarity,
                 status = AttendanceStatus.TIDAK_DIKENAL,
                 confidence = "-"
@@ -40,6 +43,7 @@ data class RecognitionResult(
             return RecognitionResult(
                 isRecognized = false,
                 userName = message,
+                userId = null,
                 similarity = 0f,
                 status = AttendanceStatus.GAGAL,
                 confidence = "-"

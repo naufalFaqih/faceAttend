@@ -78,4 +78,22 @@ interface FaceEmbeddingDao {
      */
     @Query("DELETE FROM face_embeddings")
     suspend fun deleteAll()
+    
+    /**
+     * Update user name
+     */
+    @Query("UPDATE face_embeddings SET user_name = :newName WHERE id = :id")
+    suspend fun updateUserName(id: Int, newName: String)
+    
+    /**
+     * Search users by name
+     */
+    @Query("SELECT * FROM face_embeddings WHERE user_name LIKE '%' || :query || '%' ORDER BY created_at DESC")
+    suspend fun searchByName(query: String): List<FaceEmbeddingEntity>
+    
+    /**
+     * Search users by name as Flow
+     */
+    @Query("SELECT * FROM face_embeddings WHERE user_name LIKE '%' || :query || '%' ORDER BY created_at DESC")
+    fun searchByNameFlow(query: String): Flow<List<FaceEmbeddingEntity>>
 }

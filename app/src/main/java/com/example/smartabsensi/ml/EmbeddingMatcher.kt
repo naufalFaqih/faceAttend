@@ -42,7 +42,7 @@ class EmbeddingMatcher {
         
         return when {
             bestSimilarity >= threshold && bestMatch != null -> {
-                RecognitionResult.recognized(bestMatch.userName, bestSimilarity)
+                RecognitionResult.recognized(bestMatch.userName, bestMatch.id, bestSimilarity)
             }
             else -> {
                 RecognitionResult.unknown(bestSimilarity)

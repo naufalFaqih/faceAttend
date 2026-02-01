@@ -64,6 +64,34 @@ class FaceRepository(private val dao: FaceEmbeddingDao) {
     }
     
     /**
+     * Hapus user berdasarkan ID
+     */
+    suspend fun deleteUserById(id: Int) {
+        dao.deleteById(id)
+    }
+    
+    /**
+     * Update nama user
+     */
+    suspend fun updateUserName(id: Int, newName: String) {
+        dao.updateUserName(id, newName)
+    }
+    
+    /**
+     * Search users by name
+     */
+    suspend fun searchUsers(query: String): List<FaceEmbeddingEntity> {
+        return dao.searchByName(query)
+    }
+    
+    /**
+     * Search users by name as Flow
+     */
+    fun searchUsersFlow(query: String): Flow<List<FaceEmbeddingEntity>> {
+        return dao.searchByNameFlow(query)
+    }
+    
+    /**
      * Hapus semua data
      */
     suspend fun deleteAll() {

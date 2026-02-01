@@ -20,9 +20,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="background">#FFF5F5F5</color>
+    <color name="background_light">#FFFAFAFA</color>
     <color name="surface">#FFFFFFFF</color>
     <color name="text_primary">#FF212121</color>
     <color name="text_secondary">#FF757575</color>
+    <color name="text_hint">#FF9E9E9E</color>
     <color name="divider">#FFE0E0E0</color>
     
     <!-- Camera Placeholder -->
@@ -34,4 +36,16 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
+    
+    <!-- Event Type Chip Colors -->
+    <color name="chip_class">#E3F2FD</color>
+    <color name="chip_meeting">#F3E5F5</color>
+    <color name="chip_exam">#FFEBEE</color>
+    <color name="chip_training">#E8F5E9</color>
+    <color name="chip_other">#ECEFF1</color>
+    
+    <!-- Status Colors for Attendance -->
+    <color name="status_present">#4CAF50</color>
+    <color name="status_late">#FF9800</color>
+    <color name="status_absent">#F44336</color>
 </resources>

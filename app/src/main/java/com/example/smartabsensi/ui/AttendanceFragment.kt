@@ -18,10 +18,13 @@ import com.example.smartabsensi.FaceAttendApplication
 import com.example.smartabsensi.R
 import com.example.smartabsensi.camera.CameraManager
 import com.example.smartabsensi.camera.FaceAnalyzer
+import com.example.smartabsensi.data.local.EventEntity
 import com.example.smartabsensi.data.local.FaceEmbeddingEntity
 import com.example.smartabsensi.data.model.AttendanceStatus
 import com.example.smartabsensi.data.model.DetectedFace
 import com.example.smartabsensi.data.model.RecognitionResult
+import com.example.smartabsensi.data.repository.AttendanceRepository
+import com.example.smartabsensi.data.repository.EventRepository
 import com.example.smartabsensi.data.repository.FaceRepository
 import com.example.smartabsensi.databinding.FragmentAttendanceBinding
 import com.example.smartabsensi.ml.EmbeddingMatcher
@@ -40,6 +43,7 @@ import kotlinx.coroutines.withContext
  * - CameraX preview dengan real-time face detection
  * - Automatic face recognition
  * - Navigate ke Result saat wajah dikenali
+ * - Support event-based attendance
  */
 class AttendanceFragment : Fragment() {
 
@@ -53,11 +57,18 @@ class AttendanceFragment : Fragment() {
     private lateinit var qualityChecker: FaceQualityChecker
     private lateinit var embeddingMatcher: EmbeddingMatcher
     private lateinit var repository: FaceRepository
+    private lateinit var eventRepository: EventRepository
+    private lateinit var attendanceRepository: AttendanceRepository
 
     // State
     private var storedEmbeddings: List<FaceEmbeddingEntity> = emptyList()
     private var isProcessing = false
     private var isRecognized = false
+    
+    // Event data (optional)
+    private var eventId: Int = -1
+    private var eventTitle: String = ""
+    private var currentEvent: EventEntity? = null
 
     // Permission launcher
     private val cameraPermissionLauncher = registerForActivityResult(
@@ -82,10 +93,17 @@ class AttendanceFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // Get event arguments if provided
+        arguments?.let {
+            eventId = it.getInt("eventId", -1)
+            eventTitle = it.getString("eventTitle", "")
+        }
 
         initializeComponents()
         setupToolbar()
         setupClickListeners()
+        loadEventData()
         loadStoredEmbeddings()
         checkCameraPermission()
     }
@@ -99,6 +117,8 @@ class AttendanceFragment : Fragment() {
 
         val database = (requireActivity().application as FaceAttendApplication).database
         repository = FaceRepository(database.faceEmbeddingDao())
+        eventRepository = EventRepository(database.eventDao())
+        attendanceRepository = AttendanceRepository(database.attendanceRecordDao())
 
         if (!faceRecognizer.isModelLoaded()) {
             showMessage("Model tidak tersedia")
@@ -109,11 +129,30 @@ class AttendanceFragment : Fragment() {
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigateUp()
         }
+        
+        // Update toolbar title if event is specified
+        if (eventTitle.isNotEmpty()) {
+            binding.toolbar.title = eventTitle
+        }
     }
 
     private fun setupClickListeners() {
         binding.btnStop.setOnClickListener {
             findNavController().navigate(R.id.action_attendance_to_home)
+        }
+    }
+    
+    private fun loadEventData() {
+        if (eventId > 0) {
+            lifecycleScope.launch {
+                currentEvent = eventRepository.getEventById(eventId)
+                withContext(Dispatchers.Main) {
+                    currentEvent?.let { event ->
+                        binding.toolbar.title = event.title
+                        binding.tvStatus.text = "Event: ${event.title}\n${event.startTime} - ${event.endTime}"
+                    }
+                }
+            }
         }
     }
 
@@ -254,6 +293,11 @@ class AttendanceFragment : Fragment() {
                             isRecognized = true
                             binding.faceOverlayView.setMatchStatus(true, result.userName)
                             updateStatus("✓ ${result.userName} dikenali!")
+                            
+                            // Record attendance if event is specified
+                            if (currentEvent != null && result.userId != null) {
+                                recordAttendance(result)
+                            }
 
                             // Navigate to result after short delay
                             binding.root.postDelayed({
@@ -278,6 +322,31 @@ class AttendanceFragment : Fragment() {
                     showLoading(false)
                     isProcessing = false
                     updateStatus("Error: ${e.message}")
+                }
+            }
+        }
+    }
+    
+    private fun recordAttendance(result: RecognitionResult) {
+        currentEvent?.let { event ->
+            lifecycleScope.launch {
+                try {
+                    val recordId = attendanceRepository.recordAttendance(
+                        userId = result.userId!!,
+                        userName = result.userName ?: "Unknown",
+                        event = event,
+                        similarityScore = result.similarity
+                    )
+                    
+                    if (recordId == -1L) {
+                        withContext(Dispatchers.Main) {
+                            showMessage("${result.userName} sudah absen untuk event ini")
+                        }
+                    }
+                } catch (e: Exception) {
+                    withContext(Dispatchers.Main) {
+                        showMessage("Gagal menyimpan absensi: ${e.message}")
+                    }
                 }
             }
         }
